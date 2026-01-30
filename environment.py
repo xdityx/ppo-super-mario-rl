@@ -8,7 +8,7 @@ import gym_super_mario_bros
 import numpy as np
 import torch
 from gym_super_mario_bros import actions
-from nes_py.wrappers import BinarySpaceToDiscreteSpaceEnv
+from nes_py.wrappers import JoypadSpace
 
 
 EnvStep = Tuple[np.ndarray, float, bool, dict]
@@ -146,7 +146,7 @@ def build_environment(mario_env_name: str,
     if stochastic:
         env = StochasticFrameSkipEnvWrapper(env, n_frames=4)
 
-    return BinarySpaceToDiscreteSpaceEnv(env, action_space)
+    return JoypadSpace(env, action_space)
 
 
 def _worker(remote: Connection,
@@ -192,7 +192,7 @@ class MultiprocessEnvironment:
 
     def __init__(self,
                  num_envs: int,
-                 mario_env_name: str = 'SuperMarioBros-1-1-v0',
+                 mario_env_name: str = 'SuperMarioBros-1-1-v3',
                  action_space=actions.COMPLEX_MOVEMENT):
 
         self._closed = False
